@@ -1,0 +1,14 @@
+{
+  "name": "mcq-examination-system",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "pdf-question-agent",
+    "react-exam-app"
+  ],
+  "scripts": {
+    "validate:schema": "cd shared-contract && node validate-schema.js",
+    "test": "npm run validate:schema && npm run test:agent && npm run test:app",
+    "validate": "npm run validate:schema"
+  }
+}

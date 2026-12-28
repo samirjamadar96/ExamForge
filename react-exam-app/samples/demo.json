@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "exam": {
+    "id": "demo-001",
+    "title": "General Knowledge Demo",
+    "description": "A quick 3-question demo to test the ExamForge platform.",
+    "totalQuestions": 3
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "sourceQuestionNumber": 1,
+      "questionText": "What is the capital of France?",
+      "questionType": "single_choice",
+      "options": [
+        { "id": "A", "text": "London", "explanation": "London is the capital of England." },
+        { "id": "B", "text": "Paris", "explanation": "Paris is the capital of France." },
+        { "id": "C", "text": "Berlin", "explanation": "Berlin is the capital of Germany." },
+        { "id": "D", "text": "Madrid", "explanation": "Madrid is the capital of Spain." }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Paris is globally known as the capital of France.",
+      "reviewStatus": "verified",
+      "sourcePage": 1,
+      "reviewIssues": []
+    },
+    {
+      "id": "q2",
+      "sourceQuestionNumber": 2,
+      "questionText": "Which planet is known as the Red Planet?",
+      "questionType": "single_choice",
+      "options": [
+        { "id": "A", "text": "Earth", "explanation": "Earth is the blue planet." },
+        { "id": "B", "text": "Venus", "explanation": "Venus is very hot." },
+        { "id": "C", "text": "Mars", "explanation": "Mars appears red due to iron oxide on its surface." },
+        { "id": "D", "text": "Jupiter", "explanation": "Jupiter is a gas giant." }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Mars is famously referred to as the Red Planet.",
+      "reviewStatus": "verified",
+      "sourcePage": 1,
+      "reviewIssues": []
+    },
+    {
+      "id": "q3",
+      "sourceQuestionNumber": 3,
+      "questionText": "Who painted the Mona Lisa?",
+      "questionType": "single_choice",
+      "options": [
+        { "id": "A", "text": "Vincent van Gogh", "explanation": "Van Gogh painted The Starry Night." },
+        { "id": "B", "text": "Pablo Picasso", "explanation": "Picasso co-founded Cubism." },
+        { "id": "C", "text": "Leonardo da Vinci", "explanation": "Leonardo da Vinci painted the Mona Lisa." },
+        { "id": "D", "text": "Claude Monet", "explanation": "Monet was a founder of Impressionism." }
+      ],
+      "correctOptionId": "C",
+      "explanation": "Leonardo da Vinci created the Mona Lisa during the Renaissance.",
+      "reviewStatus": "verified",
+      "sourcePage": 1,
+      "reviewIssues": []
+    }
+  ],
+  "extraction": {
+    "sourceFileName": "demo.pdf",
+    "status": "completed",
+    "processedAt": "2026-12-26T10:00:00Z",
+    "warnings": []
+  }
+}

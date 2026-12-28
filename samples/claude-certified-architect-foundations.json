@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0",
+  "exam": {
+    "id": "claude-certified-architect-foundations",
+    "title": "Claude Certified Architect – Foundations (CCA-F) Certification",
+    "description": "Practice questions for the Anthropic Claude Certified Architect – Foundations exam, extracted from the supplied Exam Heist PDF.",
+    "totalQuestions": 5
+  },
+  "questions": [
+    {
+      "id": "Q001",
+      "sourceQuestionNumber": 1,
+      "questionText": "After the web search agent and document analysis agent complete their tasks, the coordinator invokes the synthesis agent. However, the synthesis agent responds that it cannot complete the task because no research findings were provided. What is the most likely cause of this issue?",
+      "questionType": "single_choice",
+      "options": [
+        {
+          "id": "A",
+          "text": "The synthesis agent needs tools that can fetch results directly from the other agents' conversation histories.",
+          "explanation": "Agents do not require direct access to each other’s histories. Proper orchestration passes outputs explicitly via prompts."
+        },
+        {
+          "id": "B",
+          "text": "The synthesis agent's context window is not large enough to hold the combined outputs from both previous agents.",
+          "explanation": "If this were the issue, the agent would receive truncated data, not no data at all. The error indicates missing inputs entirely."
+        },
+        {
+          "id": "C",
+          "text": "The subagents need to share a single API connection to enable automatic context sharing between invocations.",
+          "explanation": "Agent communication does not depend on shared API connections. Context must be explicitly passed by the coordinator."
+        },
+        {
+          "id": "D",
+          "text": "The coordinator did not include the outputs from the previous agents in the synthesis agent's prompt.",
+          "explanation": "The synthesis agent can only act on the information provided in its prompt. If prior outputs are not passed, it will report missing research findings."
+        }
+      ],
+      "correctOptionId": "D",
+      "explanation": "The synthesis agent can only act on the information provided in its prompt. If prior outputs are not passed, it will report missing research findings.",
+      "reviewStatus": "verified",
+      "sourcePage": 3,
+      "reviewIssues": []
+    },
+    {
+      "id": "Q002",
+      "sourceQuestionNumber": 2,
+      "questionText": "When researching \"renewable energy adoption,\" the web search agent returns recent statistics (2024: 35% adoption) while the document analysis agent extracts data from internal reports (2022: 18% adoption). The synthesis agent incorrectly flags these as contradictory sources rather than recognizing the data shows growth over time. What change would best enable the synthesis agent to correctly interpret such temporal differences?",
+      "questionType": "single_choice",
+      "options": [
+        {
+          "id": "A",
+          "text": "Require subagents to include publication or data collection dates in their structured outputs.",
+          "explanation": "Providing timestamps allows the synthesis agent to understand that the figures refer to different points in time, enabling it to interpret the data as a trend (growth) rather than a contradiction."
+        },
+        {
+          "id": "B",
+          "text": "Instruct the synthesis agent to always treat the most recent data as authoritative and place older findings in a separate historical appendix.",
+          "explanation": "This approach hides useful context and does not help the agent understand relationships between data points over time."
+        },
+        {
+          "id": "C",
+          "text": "Add a conflict resolution agent that automatically discards older data when newer data exists for the same metric.",
+          "explanation": "Discarding older data removes valuable historical insight and prevents trend analysis."
+        },
+        {
+          "id": "D",
+          "text": "Configure the web search agent to only return results from the past 6 months",
+          "explanation": "Limiting recency reduces context and does not address the core issue of interpreting time-based differences."
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "Providing timestamps allows the synthesis agent to understand that the figures refer to different points in time, enabling it to interpret the data as a trend (growth) rather than a contradiction.",
+      "reviewStatus": "verified",
+      "sourcePage": 3,
+      "reviewIssues": []
+    },
+    {
+      "id": "Q003",
+      "sourceQuestionNumber": 3,
+      "questionText": "Users report that final reports sometimes lack depth on specific subtopics. Investigation shows that the document analysis agent frequently identifies gaps—for instance, noting \"the retrieved sources discuss API authentication but lack details on token refresh patterns\"—but under the current strict pipeline, this insight isn't actionable since search has already completed. What is the most effective architectural change?",
+      "questionType": "single_choice",
+      "options": [
+        {
+          "id": "A",
+          "text": "Have the analysis agent report specific gaps to the coordinator, which triggers targeted searches and re-invokes analysis until sufficient.",
+          "explanation": "This introduces a dynamic, agentic loop (or reflection pattern) into the workflow. Instead of a rigid, linear pipeline where steps cannot be retraced, the system can now adapt based on what it discovers.\nThe Analysis Agent is the Expert: The document analysis agent is the one actively reading the text and identifying exactly what is missing (e.g., \"missing token refresh patterns\").\nThe Coordinator Manages the Flow: By reporting these specific gaps back to the coordinator, the coordinator can intelligently route the workflow back to the search agent with a highly targeted query, then pass the new findings back to the analysis agent to close the loop."
+        },
+        {
+          "id": "B",
+          "text": "Add a research planning agent before the search phase that decomposes topics into specific sub-questions.",
+          "explanation": "Option B (Research Planning Agent): While planning before searching is helpful, it is speculative. A planner cannot reliably predict exactly what information will be missing or lacking in the retrieved documents before they are actually read and analyzed."
+        },
+        {
+          "id": "C",
+          "text": "Have the synthesis agent attach confidence scores to each section and flag areas with insufficient coverage for manual review.",
+          "explanation": "Option C (Confidence Scores for Manual Review): This passes the architectural problem onto a human operator rather than solving the system's strict pipeline limitation programmatically."
+        },
+        {
+          "id": "D",
+          "text": "Have the coordinator review analysis output for gap indicators and re-invoke search with gap-informed queries when gaps are detected.",
+          "explanation": "Option D (Coordinator reviewing prose for gap indicators): This relies on the coordinator trying to parse unstructured analysis output for implicit \"gap indicators,\" which is prone to error. Having the analysis agent explicitly extract and pass structured gap reports (Option A) is a much more robust and deterministic multi-agent pattern."
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "This introduces a dynamic, agentic loop (or reflection pattern) into the workflow. Instead of a rigid, linear pipeline where steps cannot be retraced, the system can now adapt based on what it discovers.\nThe Analysis Agent is the Expert: The document analysis agent is the one actively reading the text and identifying exactly what is missing (e.g., \"missing token refresh patterns\").\nThe Coordinator Manages the Flow: By reporting these specific gaps back to the coordinator, the coordinator can intelligently route the workflow back to the search agent with a highly targeted query, then pass the new findings back to the analysis agent to close the loop.",
+      "reviewStatus": "verified",
+      "sourcePage": 4,
+      "reviewIssues": [
+        "Duplicate or near-duplicate of source question(s) 164."
+      ]
+    },
+    {
+      "id": "Q004",
+      "sourceQuestionNumber": 4,
+      "questionText": "Your multi-agent research pipeline crashed after processing 12 of 28 documents. The web search agent had identified relevant sources, the document analyzer had partially complete and the synthesizer had begun pattern identification. You need to resume processing without repeating work or losing fidelity of prior findings. What state management approach be Information fidelity with context efficiency when restoring agent state?",
+      "questionType": "single_choice",
+      "options": [
+        {
+          "id": "A",
+          "text": "Have each agent persist a structured export to a known location. On resume, the coordinator loads the manifest and injects relevant state into agent prompts.",
+          "explanation": "This provides high information fidelity (structured, complete outputs) while maintaining context efficiency (only relevant pieces are re-injected into prompts). The coordinator remains in control of what each agent needs, avoiding unnecessary bloat and duplication."
+        },
+        {
+          "id": "B",
+          "text": "Persist the coordinator's conversation log containing all task delegations and responses, providing this to agents when resuming.",
+          "explanation": "Conversation logs are often verbose and unstructured, leading to context overload and inefficient prompt usage without guaranteed clarity."
+        },
+        {
+          "id": "C",
+          "text": "Have each agent maintain its own persistent state file and reload it independently at the start of each session.",
+          "explanation": "This decentralizes control and can lead to inconsistencies and coordination issues, especially when agents need shared or aligned context."
+        },
+        {
+          "id": "D",
+          "text": "Index all agent outputs in a shared vector store. When resuming each agent queries the store using semantic search to retrieve relevant prior findings.",
+          "explanation": "Vector stores are useful for retrieval, but they introduce probabilistic recall and may miss or distort critical structured state, reducing fidelity during recovery."
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "This provides high information fidelity (structured, complete outputs) while maintaining context efficiency (only relevant pieces are re-injected into prompts). The coordinator remains in control of what each agent needs, avoiding unnecessary bloat and duplication.",
+      "reviewStatus": "needs_review",
+      "sourcePage": 5,
+      "reviewIssues": [
+        "Source text defect, kept verbatim: stem reads \"What state management approach be Information fidelity...\".",
+        "Duplicate or near-duplicate of source question(s) 130."
+      ]
+    },
+    {
+      "id": "Q005",
+      "sourceQuestionNumber": 5,
+      "questionText": "The synthesis agent completes its initial pass but flags that three key research questions remain unanswered because the web search and document analysis agents didn't find relevant information on those specific subtopics. The coordinator currently proceeds directly to report generation, producing reports with incomplete coverage. What change would most effectively improve research completeness?",
+      "questionType": "single_choice",
+      "options": [
+        {
+          "id": "A",
+          "text": "Have the coordinator evaluate synthesis output for gaps, then re-delegate to web search and document analysis with targeted queries before Invoking synthesis again.",
+          "explanation": "This introduces an iterative feedback loop, where identified gaps are actively addressed. The coordinator maintains control and ensures completeness before final report generation."
+        },
+        {
+          "id": "B",
+          "text": "Increase the initial breadth of queries sent to web search and document analysis to reduce the probability of missing relevant information.",
+          "explanation": "Broader queries may help coverage but are inefficient and still won’t guarantee that specific gaps discovered later are filled."
+        },
+        {
+          "id": "C",
+          "text": "Have the report generation agent note which research questions couldn't be answered, so users understand the limitations of the final output.",
+          "explanation": "This improves transparency but does not solve the completeness problem."
+        },
+        {
+          "id": "D",
+          "text": "Give the synthesis agent direct access to web search tools so it can autonomously fill knowledge gaps without returning control to the coordinator.",
+          "explanation": "This breaks separation of concerns and reduces system control. The coordinator should manage task delegation, not the synthesis agent."
+        }
+      ],
+      "correctOptionId": "A",
+      "explanation": "This introduces an iterative feedback loop, where identified gaps are actively addressed. The coordinator maintains control and ensures completeness before final report generation.",
+      "reviewStatus": "verified",
+      "sourcePage": 6,
+      "reviewIssues": [
+        "Duplicate or near-duplicate of source question(s) 158."
+      ]
+    }
+  ],
+  "extraction": {
+    "sourceFileName": "claude-certified-architect_Examhiest_questions.pdf",
+    "status": "completed",
+    "processedAt": "2026-12-26T16:01:53Z",
+    "warnings": [
+      "Duplicate or near-duplicate groups (source question numbers), all preserved: 3, 164; 4, 130; 5, 158; 7, 132; 8, 77; 9, 81, 163; 10, 76; 30, 117; 36, 172; 41, 153; 47, 96; 51, 58, 67; 59, 165; 60, 126; 62, 125; 63, 144, 145; 79, 157; 88, 128; 100, 131; 121, 146; 124, 139; 138, 151; 152, 161; 169, 170.",
+      "Answer conflict between source questions 51/58 and 67.",
+      "Question-level explanations repeat the explanation of the correct option, as the parser found no separate overall rationale.",
+      "Source text defects are kept verbatim. The list of flagged defects may not be exhaustive.",
+      "Answer keys are as printed in the PDF and were not independently fact-checked."
+    ]
+  }
+}

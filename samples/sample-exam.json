@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "exam": {
+    "id": "exam-sample-001",
+    "title": "Exam Heist Practice Questions",
+    "description": "Practice examination extracted from the supplied PDF.",
+    "totalQuestions": 1
+  },
+  "questions": [
+    {
+      "id": "Q018",
+      "sourceQuestionNumber": 18,
+      "questionText": "Your documents (query) tool returns results as ... What return format would best enable these multi-step workflows?",
+      "questionType": "single_choice",
+      "options": [
+        {
+          "id": "A",
+          "text": "URLs that users can click to open the document in their browser.",
+          "explanation": "URLs are useful for users, but not ideal for agents performing multi-step workflows that require reliable referencing and further operations."
+        },
+        {
+          "id": "B",
+          "text": "Structured data containing document IDs and metadata for each result.",
+          "explanation": "This enables the agent to programmatically reference specific documents via IDs across multiple steps, making workflows precise and reliable."
+        },
+        {
+          "id": "C",
+          "text": "A JSON array of document titles extracted from the search results.",
+          "explanation": "Titles alone are ambiguous and not stable identifiers, making it difficult for agents to reliably act on specific documents."
+        },
+        {
+          "id": "D",
+          "text": "More detailed human-readable descriptions including the size and authors.",
+          "explanation": "Helpful for users, but still unstructured and not suitable for precise multi-step agent operations."
+        }
+      ],
+      "correctOptionId": "B",
+      "explanation": "Structured data containing document IDs and metadata is the best format for reliable multi-step agent workflows.",
+      "reviewStatus": "verified",
+      "sourcePage": 5,
+      "reviewIssues": []
+    }
+  ],
+  "extraction": {
+    "sourceFileName": "exam-questions.pdf",
+    "status": "completed",
+    "processedAt": "2026-12-25T00:00:00Z",
+    "warnings": []
+  }
+}

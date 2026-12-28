@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://examforge.dev/schemas/exam.schema.json",
+  "title": "ExamForge Exam JSON Contract",
+  "description": "Canonical contract for exams extracted from PDFs by the PDF question agent and consumed by the React examination app.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^1\\.0\\.0$"
+    },
+    "exam": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "description", "totalQuestions"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "totalQuestions": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/question" }
+    },
+    "extraction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceFileName", "status", "processedAt", "warnings"],
+      "properties": {
+        "sourceFileName": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["completed", "partial"] },
+        "processedAt": { "type": "string", "format": "date-time" },
+        "warnings": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  },
+  "required": ["schemaVersion", "exam", "questions", "extraction"],
+  "additionalProperties": false,
+  "$defs": {
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sourceQuestionNumber", "questionText", "questionType", "options", "correctOptionId", "explanation", "reviewStatus", "sourcePage", "reviewIssues"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "sourceQuestionNumber": { "type": "integer" },
+        "questionText": { "type": "string", "minLength": 1 },
+        "questionType": { "type": "string", "enum": ["single_choice"] },
+        "options": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "text", "explanation"],
+            "properties": {
+              "id": { "type": "string", "enum": ["A", "B", "C", "D"] },
+              "explanation": { "type": "string" },
+              "text": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "correctOptionId": { "type": "string", "enum": ["A", "B", "C", "D"] },
+        "explanation": { "type": "string" },
+        "reviewStatus": { "type": "string", "enum": ["verified", "needs_review"] },
+        "sourcePage": { "type": "integer", "minimum": 1 },
+        "reviewIssues": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sourceQuestionNumber", "questionText", "questionType", "options", "correctOptionId", "explanation", "reviewStatus", "sourcePage", "reviewIssues"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "sourceQuestionNumber": { "type": "integer" },
+        "questionText": { "type": "string", "minLength": 1 },
+        "questionType": { "type": "string", "enum": ["single_choice"] },
+        "options": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "text", "explanation"],
+            "properties": {
+              "id": { "type": "string", "enum": ["A", "B", "C", "D"] },
+              "explanation": { "type": "string" },
+              "text": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "correctOptionId": { "type": "string", "enum": ["A", "B", "C", "D"] },
+        "explanation": { "type": "string" },
+        "reviewStatus": { "type": "string", "enum": ["verified", "needs_review"] },
+        "sourcePage": { "type": "integer", "minimum": 1 },
+        "reviewIssues": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}
