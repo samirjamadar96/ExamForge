@@ -1,6 +1,6 @@
-# ExamPoint Ecosystem
+# ExamForge Ecosystem
 
-ExamPoint is a suite of tools designed for automated exam extraction from PDFs and a dedicated web application for displaying and interacting with those exam questions.
+ExamForge is a suite of tools designed for automated exam extraction from PDFs and a dedicated web application for displaying and interacting with those exam questions.
 
 ## Problem Statement
 Educators and students often struggle with converting static exam PDFs into machine-readable, interactive formats. Manual conversion is error-prone, labor-intensive, and fails to preserve the metadata required for reliable study aids, such as answer explanations and traceability to the source material.
