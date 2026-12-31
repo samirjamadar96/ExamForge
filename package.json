@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "workspaces": [
-    "pdf-question-agent",
+    "pdf-to-exam-json-agent",
     "react-exam-app"
   ],
   "scripts": {
